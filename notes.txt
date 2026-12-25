@@ -1,0 +1,14 @@
+- call stack --> JS puts a called function on top of the stack, when it ends it leaves the tasks
+- JS runs the first function, but the last function in the stack is the first function out
+
+-stack ovcer flow --> when a funciton calles itself and it forms a loop
+- the browser does the waiting
+- waiting happens outside the call stack, so it does not frees the page
+
+-macro task queue --> list of callbacks in the code, when the call stack is empty it takes the first macro stask from the queue and runs it
+- Why does setTimeout(fn, 0) not run fn at once? Because the callback goes to the macrotask queue. It runs only after the current code ends and the call stack is empty.
+
+- Micro task queue --> faster queue, promise callbacks & queueMicrotask(fn)
+- when call stack is empty it takes ALL the MICRO tasks first then MACRO tasks
+
+- await splits a function --> meaning the code before await runs at once, but the code after await goes to the microtask queue when the awaited promise is ready
